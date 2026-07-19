@@ -19,7 +19,7 @@
     "printWidth": 100
   },
   "engines": {
-    "node": ">=18.x"
+    "node": ">=20.x"
   },
   "dependencies": {
     "@types/cheerio": "^0.22.31",
