@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/postbuild-export.js",
     "start": "next start",
     "lint": "next lint",
+    "test": "vitest run",
     "format": "prettier --write --ignore-path .gitignore './**/*.{js,jsx,ts,tsx,json,css}'"
   },
   "prettier": {
@@ -29,15 +30,21 @@
     "classnames": "^2.3.2",
     "date-fns": "^2.29.3",
     "date-fns-tz": "^2.0.0",
-    "eslint": "8.36.0",
+    "dompurify": "^3.4.12",
     "eslint-config-next": "^15.5.18",
     "eslint-config-prettier": "^8.7.0",
     "highlight.js": "^11.7.0",
+    "jsdom": "^29.1.1",
     "microcms-js-sdk": "^2.3.3",
     "next": "^15.5.18",
     "prettier": "^2.8.4",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^28.0.3",
+    "eslint": "^9.22.0",
+    "vitest": "^4.1.10"
   }
 }

@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { getNewsDetail } from '@/app/_libs/microcms';
+import { getNewsDetail, getNewsList } from '@/app/_libs/microcms';
 import Article from '@/app/_components/Article';
 import styles from './page.module.css';
 import ButtonLink from '@/app/_components/ButtonLink';
@@ -8,19 +8,22 @@ type Props = {
   params: Promise<{
     slug: string;
   }>;
-  searchParams: Promise<{
-    dk: string;
-  }>;
 };
 
-export const revalidate = 60;
+export async function generateStaticParams() {
+  try {
+    const data = await getNewsList({ limit: 1000 });
+    return data.contents.map((article) => ({
+      slug: article.id,
+    }));
+  } catch {
+    return [];
+  }
+}
 
-export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const { dk } = await searchParams;
-  const data = await getNewsDetail(slug, {
-    draftKey: dk,
-  });
+  const data = await getNewsDetail(slug);
 
   return {
     title: data.title,
@@ -33,12 +36,9 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   };
 }
 
-export default async function Page({ params, searchParams }: Props) {
+export default async function Page({ params }: Props) {
   const { slug } = await params;
-  const { dk } = await searchParams;
-  const data = await getNewsDetail(slug, {
-    draftKey: dk,
-  });
+  const data = await getNewsDetail(slug);
   return (
     <>
       <Article data={data} />

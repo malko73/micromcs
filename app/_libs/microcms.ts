@@ -6,6 +6,14 @@ import type {
   MicroCMSContentId,
 } from 'microcms-js-sdk';
 import { notFound } from 'next/navigation';
+import {
+  validateNewsList,
+  validateNewsItem,
+  validateMembersList,
+  validateBusinessList,
+  validateMeta,
+  ValidationError,
+} from './validate-cms';
 
 // カテゴリーの型定義
 export type Category = {
@@ -72,6 +80,7 @@ export const getNewsList = async (queries?: MicroCMSQueries) => {
       queries,
     })
     .catch(notFound);
+  validateNewsList(listData, 'news');
   return listData;
 };
 
@@ -84,7 +93,7 @@ export const getNewsDetail = async (contentId: string, queries?: MicroCMSQueries
       queries,
     })
     .catch(notFound);
-
+  validateNewsItem(detailData, 'news');
   return detailData;
 };
 
@@ -121,6 +130,7 @@ export const getMembersList = async (queries?: MicroCMSQueries) => {
       queries,
     })
     .catch(notFound);
+  validateMembersList(listData, 'members');
   return listData;
 };
 
@@ -132,6 +142,7 @@ export const getBusinessList = async (queries?: MicroCMSQueries) => {
       queries,
     })
     .catch(notFound);
+  validateBusinessList(listData, 'business');
   return listData;
 };
 
@@ -144,5 +155,8 @@ export const getMeta = async (queries?: MicroCMSQueries) => {
     })
     .catch(() => null);
 
+  if (data) {
+    validateMeta(data, 'meta');
+  }
   return data;
 };

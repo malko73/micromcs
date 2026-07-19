@@ -3,8 +3,24 @@
   margin-bottom: 40px;
 }
 
+.formWrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.iframe {
+  width: 100%;
+  max-width: 640px;
+  height: 900px;
+  border: none;
+}
+
 @media (max-width: 640px) {
   .text {
     text-align: left;
+  }
+
+  .iframe {
+    height: 1100px;
   }
 }

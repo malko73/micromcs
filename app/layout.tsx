@@ -1,12 +1,10 @@
 import { Metadata } from 'next';
-import Script from 'next/script';
 import { getMeta } from '@/app/_libs/microcms';
+import { CSP_META } from '@/app/_libs/security-policy';
 import Footer from '@/app/_components/Footer';
 import Header from '@/app/_components/Header';
 import './globals.css';
 import styles from './layout.module.css';
-
-export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getMeta();
@@ -36,13 +34,9 @@ type Props = {
 export default async function RootLayout({ children }: Props) {
   return (
     <html lang="ja">
-      <Script
-        type="text/javascript"
-        id="hs-script-loader"
-        async
-        defer
-        src={`//js.hs-scripts.com/${process.env.HUBSPOT_PORTAL_ID}.js`}
-      ></Script>
+      <head>
+        <meta httpEquiv="Content-Security-Policy" content={CSP_META} />
+      </head>
       <body className={styles.body}>
         <Header />
         <main>{children}</main>

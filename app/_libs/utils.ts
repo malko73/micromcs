@@ -3,6 +3,7 @@ import { utcToZonedTime } from 'date-fns-tz';
 import cheerio from 'cheerio';
 import hljs from 'highlight.js';
 import 'highlight.js/styles/hybrid.css';
+import { sanitizeRichText } from './richtext-sanitizer';
 
 export const formatDate = (date: string) => {
   const utcDate = new Date(date);
@@ -11,7 +12,9 @@ export const formatDate = (date: string) => {
 };
 
 export const formatRichText = (richText: string) => {
-  const $ = cheerio.load(richText);
+  // ビルド時にサニタイズ
+  const sanitized = sanitizeRichText(richText);
+  const $ = cheerio.load(sanitized);
   $('pre code').each((_, elm) => {
     const lang = $(elm).attr('class');
     const res = lang

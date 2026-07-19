@@ -2,8 +2,13 @@
 
 ![](public/img-cover.png)
 
-microCMS 公式のシンプルなコーポレートサイトのテンプレートです。
-サイト内のお問い合わせ送信先として CRM である [HubSpot](https://www.hubspot.jp/) を利用しています。
+microCMS 公式のシンプルなコーポレートサイトのテンプレートをベースに、静的配信・外部フォーム対応に改修したものです。
+
+## 特徴
+
+- **静的配信**: Next.js の `output: 'export'` により、ビルド時に完全な静的HTMLを生成します。本番実行に Node.js は不要です。
+- **外部フォーム**: お問い合わせは Google Forms の埋め込みに移行済み。サーバーサイドで入力情報を処理・転送することはありません。
+- **CMS駆動**: microCMS からコンテンツを取得し、ビルド時に全ページを生成します。
 
 ## 動作環境
 
@@ -17,8 +22,6 @@ Node.js 18 以上
 MICROCMS_API_KEY=xxxxxxxxxx
 MICROCMS_SERVICE_DOMAIN=xxxxxxxxxx
 BASE_URL=xxxxxxxxxx
-HUBSPOT_PORTAL_ID=xxxxxxxx
-HUBSPOT_FORM_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 ```
 
 `MICROCMS_API_KEY`  
@@ -34,11 +37,14 @@ microCMS 管理画面の URL（https://xxxxxxxx.microcms.io）の xxxxxxxx の�
 開発環境 → http://localhost:3000  
 本番環境 → https://xxxxxxxx.vercel.app/ など
 
-`HUBSPOT_PORTAL_ID`
-HubSpot のアカウント ID
+## お問い合わせフォームの設定
 
-`HUBSPOT_FORM_ID`
-HubSpot のフォームに割り当てられる ID
+お問い合わせページは Google Forms の埋め込みを使用しています。利用するには:
+
+1. [Google Forms](https://forms.google.com) で新しいフォームを作成してください
+2. 必要フィールド: 姓, 名, 会社名, メールアドレス, メッセージ
+3. 「送信」→「</> 埋め込み」から iframe コードを取得
+4. `app/contact/page.tsx` の `GOOGLE_FORM_URL` 定数をあなたのフォームURLに差し替えてください
 
 ## 開発の仕方
 
@@ -57,10 +63,17 @@ npm run dev
 3. 開発環境へのアクセス  
    [http://localhost:3000](http://localhost:3000)にアクセス
 
+4. 本番ビルド（静的出力）
+
+```bash
+npm run build
+```
+
+`out/` ディレクトリに静的ファイルが生成されます。任意のWebサーバーに配置して配信してください。
+
 ## 解説ドキュメント
 
 - [コンテンツ管理](https://github.com/microcmsio/nextjs-simple-corporate-site-template/blob/main/docs/content-management.md)
 - [画面プレビューの設定](https://github.com/microcmsio/nextjs-simple-corporate-site-template/blob/main/docs/content-preview.md)
 - [ディレクトリ構成](https://github.com/microcmsio/nextjs-simple-corporate-site-template/blob/main/docs/directory-structure.md)
-- [HubSpot の準備](https://github.com/microcmsio/nextjs-simple-corporate-site-template/blob/main/docs/hubspot-setting.md)
 - [Vercel へのデプロイ](https://github.com/microcmsio/nextjs-simple-corporate-site-template/blob/main/docs/vercel-deploy.md)

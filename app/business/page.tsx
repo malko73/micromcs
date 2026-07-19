@@ -3,19 +3,8 @@ import { getBusinessList } from '@/app/_libs/microcms';
 import styles from './page.module.css';
 import ButtonLink from '@/app/_components/ButtonLink';
 
-type Props = {
-  searchParams: Promise<{
-    dk: string;
-  }>;
-};
-
-export const revalidate = 60;
-
-export default async function Page({ searchParams }: Props) {
-  const { dk } = await searchParams;
-  const data = await getBusinessList({
-    draftKey: dk,
-  });
+export default async function Page() {
+  const data = await getBusinessList();
   return (
     <div className={styles.container}>
       {data.contents.length === 0 ? (
