@@ -4,16 +4,17 @@ import styles from './page.module.css';
 import ButtonLink from '@/app/_components/ButtonLink';
 
 type Props = {
-  searchParams: {
+  searchParams: Promise<{
     dk: string;
-  };
+  }>;
 };
 
 export const revalidate = 60;
 
 export default async function Page({ searchParams }: Props) {
+  const { dk } = await searchParams;
   const data = await getMembersList({
-    draftKey: searchParams.dk,
+    draftKey: dk,
   });
   return (
     <div className={styles.container}>

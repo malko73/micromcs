@@ -4,15 +4,16 @@ import Pagination from '@/app/_components/Pagination';
 import ArticleList from '@/app/_components/NewsList';
 
 type Props = {
-  params: {
+  params: Promise<{
     current: string;
-  };
+  }>;
 };
 
 export const revalidate = 60;
 
 export default async function Page({ params }: Props) {
-  const current = parseInt(params.current as string, 10);
+  const { current: currentStr } = await params;
+  const current = parseInt(currentStr, 10);
   const data = await getNewsList({
     limit: NEWS_LIST_LIMIT,
     offset: NEWS_LIST_LIMIT * (current - 1),
