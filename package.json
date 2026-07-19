@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@types/jsdom": "^28.0.3",
-    "eslint": "^9.22.0",
+    "eslint": "^9.39.5",
     "vitest": "^4.1.10"
   }
 }
