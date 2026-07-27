@@ -61,7 +61,7 @@ const ALLOWED_ATTR = [
 /**
  * URI属性（javascript: などを自動ブロック）
  */
-const ALLOWED_URI_REGEXP = /^(?:(?:https?|mailto|tel):|[^a-z]|[a-z+.-]+(?:[^a-z+.-:]|$))/i;
+const ALLOWED_URI_REGEXP = /^(?:(?:https?|mailto|tel):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i;
 
 /**
  * HTML文字列をサニタイズする。
