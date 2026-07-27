@@ -34,7 +34,7 @@ jobs:
         run: npx tsc --noEmit
 
       - name: Lint (ESLint)
-        run: npx next lint
+        run: npx eslint .
 
       - name: Unit tests
         run: npm test
