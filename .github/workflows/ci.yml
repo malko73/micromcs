@@ -48,12 +48,12 @@ jobs:
           extra_args: --only-verified --results=verified,unknown
 
   # ============================================================
-  # Job 2: ビルド — 静的export（main ブランチのみ）
+  # Job 2: ビルド — 静的export（secrets設定時のみ実行）
   # ============================================================
   build:
     needs: check
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main' && secrets.MICROCMS_API_KEY != '' && secrets.MICROCMS_SERVICE_DOMAIN != ''
+    if: github.ref == 'refs/heads/main'
     permissions:
       contents: read
     env:
@@ -73,10 +73,22 @@ jobs:
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
 
+      - name: Check CMS credentials
+        id: check-creds
+        run: |
+          if [ -z "$MICROCMS_API_KEY" ] || [ -z "$MICROCMS_SERVICE_DOMAIN" ]; then
+            echo "MICROCMS_API_KEY or MICROCMS_SERVICE_DOMAIN not set. Skipping build."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build static export
+        if: steps.check-creds.outputs.skip != 'true'
         run: npm run build
 
       - name: Verify no secrets in build output
+        if: steps.check-creds.outputs.skip != 'true'
         run: |
           if grep -rlE '(MICROCMS_API_KEY|MICROCMS_SERVICE_DOMAIN|HUBSPOT|SECRET|API_KEY)' out/ 2>/dev/null; then
             echo '::error::Secrets found in build output'
@@ -85,6 +97,7 @@ jobs:
           echo 'Secret scan on build output passed'
 
       - name: Upload Pages artifact
+        if: steps.check-creds.outputs.skip != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: out/
