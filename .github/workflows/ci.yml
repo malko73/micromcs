@@ -60,6 +60,8 @@ jobs:
       MICROCMS_API_KEY: ${{ secrets.MICROCMS_API_KEY }}
       MICROCMS_SERVICE_DOMAIN: ${{ secrets.MICROCMS_SERVICE_DOMAIN }}
       BASE_URL: ${{ vars.BASE_URL || 'https://malko73.github.io/micromcs' }}
+    outputs:
+      build_skipped: ${{ steps.check-creds.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
 
@@ -108,7 +110,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.build_skipped != 'true'
     permissions:
       pages: write
       id-token: write
