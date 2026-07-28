@@ -36,7 +36,7 @@
     "highlight.js": "^11.7.0",
     "jsdom": "^29.1.1",
     "microcms-js-sdk": "^2.3.3",
-    "next": "^16.2.10",
+    "next": "^16.2.11",
     "prettier": "^2.8.4",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
