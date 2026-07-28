@@ -53,13 +53,13 @@ jobs:
   build:
     needs: check
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && secrets.MICROCMS_API_KEY != '' && secrets.MICROCMS_SERVICE_DOMAIN != ''
     permissions:
       contents: read
     env:
       MICROCMS_API_KEY: ${{ secrets.MICROCMS_API_KEY }}
       MICROCMS_SERVICE_DOMAIN: ${{ secrets.MICROCMS_SERVICE_DOMAIN }}
-      BASE_URL: ${{ vars.BASE_URL }}
+      BASE_URL: ${{ vars.BASE_URL || 'https://malko73.github.io/micromcs' }}
     steps:
       - uses: actions/checkout@v4
 
